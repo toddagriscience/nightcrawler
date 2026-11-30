@@ -1,15 +1,15 @@
 // Copyright © Todd Agriscience, Inc. All rights reserved.
 
 import {
-  screen,
-  within,
   fireEvent,
   renderWithNextIntl,
+  screen,
+  within,
 } from '@/test/test-utils';
-import Footer from './footer';
 import '@testing-library/jest-dom';
 import { usePathname } from 'next/navigation';
-import { afterEach, describe, it, expect, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import Footer from './footer';
 
 describe('Footer', () => {
   it('renders without crashing', () => {
@@ -50,6 +50,8 @@ describe('Footer', () => {
         .filter((link) =>
           [
             'Research',
+            'Iris',
+            'Genetics',
             'About',
             'Careers',
             'News',
@@ -62,6 +64,8 @@ describe('Footer', () => {
         .map((link) => link.textContent)
     ).toEqual([
       'Research',
+      'Iris',
+      'Genetics',
       'About',
       'Careers',
       'News',

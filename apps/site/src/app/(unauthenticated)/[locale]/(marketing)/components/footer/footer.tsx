@@ -25,6 +25,8 @@ const Footer = () => {
       title: t('sections.todd'),
       links: [
         { href: '/research', label: t('links.research') },
+        { href: '/index/introducing-iris', label: t('links.iris') },
+        { href: '/varieties', label: t('links.genetics') },
         { href: '/about', label: t('links.about') },
         { href: '/careers', label: t('links.careers') },
         { href: '/news', label: t('links.news') },

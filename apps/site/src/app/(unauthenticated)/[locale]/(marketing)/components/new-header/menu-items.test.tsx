@@ -2,10 +2,10 @@
 
 import { renderHook, renderWithNextIntl, screen } from '@/test/test-utils';
 import '@testing-library/jest-dom';
-import { describe, it, expect } from 'vitest';
+import { fireEvent } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
 import { useMenuItems } from './menu-items';
 import MobileMenuItem from './mobile-menu-item';
-import { fireEvent } from '@testing-library/react';
 
 describe('useMenuItems - Research dropdown', () => {
   it('exposes the Research entry as a dropdown with two sub-items', () => {
@@ -20,6 +20,21 @@ describe('useMenuItems - Research dropdown', () => {
     expect(research?.items).toEqual([
       { title: 'Research Index', url: '/research/index' },
       { title: 'Research Overview', url: '/research' },
+    ]);
+  });
+
+  it('exposes the Products entry as a dropdown linking to varieties', () => {
+    const { result } = renderHook(() => useMenuItems({}));
+
+    const products = result.current.menuItems.find(
+      (item) => item.title === 'Products'
+    );
+
+    expect(products).toBeDefined();
+    expect(products?.url).toBe('/varieties');
+    expect(products?.items).toEqual([
+      { title: 'Iris', url: '/index/introducing-iris' },
+      { title: 'Genetics', url: '/varieties' },
     ]);
   });
 

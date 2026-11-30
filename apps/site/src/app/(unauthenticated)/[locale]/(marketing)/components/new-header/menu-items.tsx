@@ -28,7 +28,14 @@ export function useMenuItems({
         { title: t('research.researchOverview.title'), url: '/research' },
       ],
     },
-    { title: t('navigation.products'), url: '/index/introducing-iris' },
+    {
+      title: t('navigation.products'),
+      url: '/varieties',
+      items: [
+        { title: t('products.iris.title'), url: '/index/introducing-iris' },
+        { title: t('products.genetics.title'), url: '/varieties' },
+      ],
+    },
     {
       title: t('navigation.company'),
       url: '/about',
