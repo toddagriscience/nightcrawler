@@ -3,6 +3,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import SidebarZoneList from './sidebar-zone-list';
+import { getZoneShortcutModifier } from './zone-shortcut-label';
 
 const navigation = vi.hoisted(() => ({
   pathname: '/',
@@ -89,10 +90,19 @@ describe('SidebarZoneList', () => {
 
   it('keeps keyboard shortcuts in displayed sidebar order', () => {
     render(<SidebarZoneList zones={zones} defaultZoneId={27} />);
+    const { modifierKey } = getZoneShortcutModifier(navigator);
 
-    fireEvent.keyDown(document, { code: 'Digit1', altKey: true });
+    fireEvent.keyDown(document, {
+      code: 'Digit1',
+      altKey: modifierKey === 'altKey',
+      metaKey: modifierKey === 'metaKey',
+    });
     expect(navigation.push).toHaveBeenLastCalledWith('/?zone=90');
-    fireEvent.keyDown(document, { code: 'Digit2', altKey: true });
+    fireEvent.keyDown(document, {
+      code: 'Digit2',
+      altKey: modifierKey === 'altKey',
+      metaKey: modifierKey === 'metaKey',
+    });
     expect(navigation.push).toHaveBeenLastCalledWith('/?zone=27');
   });
 

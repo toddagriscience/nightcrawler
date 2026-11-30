@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SearchPanelProvider } from '../search-panel/search-panel-context';
 import Sidebar from './sidebar';
 import { SidebarCollapseProvider } from './sidebar-collapse-context';
+import { getZoneShortcutModifier } from './zone-shortcut-label';
 
 vi.mock('next/navigation', () => ({
   usePathname: vi.fn(() => '/'),
@@ -81,8 +82,9 @@ describe('Sidebar', () => {
       'href',
       '/?zone=2'
     );
-    expect(screen.getByText('Alt 1')).toBeInTheDocument();
-    expect(screen.getByText('Alt 2')).toBeInTheDocument();
+    const modifier = getZoneShortcutModifier(navigator);
+    expect(screen.getByText(`${modifier.label} 1`)).toBeInTheDocument();
+    expect(screen.getByText(`${modifier.label} 2`)).toBeInTheDocument();
   });
 
   it('marks pending zones with a status dot', async () => {

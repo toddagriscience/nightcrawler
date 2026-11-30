@@ -1,6 +1,22 @@
 // Copyright © Todd Agriscience, Inc. All rights reserved.
 
+'use client';
+
 import Link from 'next/link';
+import { useSyncExternalStore } from 'react';
+import { getZoneShortcutModifier } from './zone-shortcut-label';
+
+function subscribeToModifier() {
+  return () => {};
+}
+
+function getModifierSnapshot() {
+  return getZoneShortcutModifier(navigator);
+}
+
+function getServerModifierSnapshot() {
+  return getZoneShortcutModifier(null);
+}
 
 interface ZoneItemProps {
   id: number;
@@ -27,6 +43,12 @@ export default function ZoneItem({
   isPending = false,
   isActive = false,
 }: ZoneItemProps) {
+  const modifier = useSyncExternalStore(
+    subscribeToModifier,
+    getModifierSnapshot,
+    getServerModifierSnapshot
+  );
+
   return (
     <Link
       href={`/?zone=${id}`}
@@ -48,8 +70,11 @@ export default function ZoneItem({
         />
       ) : null}
       <span className="min-w-0 flex-1 truncate">{name}</span>
-      <kbd className="text-foreground/70 shrink-0 rounded bg-[#D9D9D9]/40 px-1.5 py-0.5 text-[10px]">
-        Alt {index + 1}
+      <kbd
+        aria-label={`${modifier.accessibleName} ${index + 1}`}
+        className="text-foreground/60 shrink-0 rounded bg-[#E5E3DF]/80 px-1 py-0.25 text-[12px]"
+      >
+        {modifier.label} {index + 1}
       </kbd>
     </Link>
   );

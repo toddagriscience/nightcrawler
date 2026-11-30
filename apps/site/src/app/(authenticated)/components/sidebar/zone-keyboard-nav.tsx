@@ -4,20 +4,16 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { getZoneShortcutModifier } from './zone-shortcut-label';
 
 interface ZoneKeyboardNavProps {
-  /** Management zone ids in sidebar order (used for Alt+number shortcuts). */
+  /** Management zone ids in sidebar order (used for Command or Alt + number). */
   zoneIds: number[];
 }
 
 /**
- * Registers Alt+number keyboard shortcuts that navigate to management zones
- * in sidebar order.
- *
- * Alt is used instead of Cmd/Ctrl or the Meta/Windows key on purpose: Cmd/Ctrl
- * +1..9 are browser tab-switch accelerators and Win+1..9 are OS taskbar
- * shortcuts — both are handled by the browser/OS before the page sees them, so
- * preventDefault has no effect there.
+ * Registers number shortcuts that navigate to management zones in sidebar order.
+ * macOS listens for Command. Other platforms listen for Alt.
  *
  * @param {ZoneKeyboardNavProps} props - Ordered zone ids
  * @returns {null} - This component only attaches listeners
@@ -27,7 +23,18 @@ export default function ZoneKeyboardNav({ zoneIds }: ZoneKeyboardNavProps) {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (!event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) {
+      const { modifierKey } = getZoneShortcutModifier(navigator);
+      const usesCommand = modifierKey === 'metaKey';
+      if (usesCommand) {
+        if (!event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) {
+          return;
+        }
+      } else if (
+        !event.altKey ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey
+      ) {
         return;
       }
 
