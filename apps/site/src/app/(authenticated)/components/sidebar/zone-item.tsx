@@ -1,6 +1,22 @@
 // Copyright © Todd Agriscience, Inc. All rights reserved.
 
+'use client';
+
 import Link from 'next/link';
+import { useSyncExternalStore } from 'react';
+import { getZoneShortcutModifier } from './zone-shortcut-label';
+
+function subscribeToModifier() {
+  return () => {};
+}
+
+function getModifierSnapshot() {
+  return getZoneShortcutModifier(navigator);
+}
+
+function getServerModifierSnapshot() {
+  return getZoneShortcutModifier(null);
+}
 
 interface ZoneItemProps {
   id: number;
@@ -9,6 +25,8 @@ interface ZoneItemProps {
   index: number;
   /** When true, shows a yellow dot marking the zone as pending review. */
   isPending?: boolean;
+  /** Whether this zone is the current dashboard selection. */
+  isActive?: boolean;
 }
 
 /**
@@ -23,25 +41,41 @@ export default function ZoneItem({
   name,
   index,
   isPending = false,
+  isActive = false,
 }: ZoneItemProps) {
+  const modifier = useSyncExternalStore(
+    subscribeToModifier,
+    getModifierSnapshot,
+    getServerModifierSnapshot
+  );
+
   return (
-    <div className="text-foreground/70 hover:text-foreground flex items-center gap-2 px-3 py-1.5 text-sm transition-colors">
-      <Link
-        href={`/?zone=${id}`}
-        className="flex min-w-0 flex-1 items-center gap-2"
+    <Link
+      href={`/?zone=${id}`}
+      aria-current={isActive ? 'page' : undefined}
+      className={`
+        flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors w-full text-left
+        ${
+          isActive
+            ? 'bg-accent/85 text-foreground font-semibold'
+            : 'text-foreground/70 hover:bg-accent/60 hover:text-foreground'
+        }
+      `}
+    >
+      {isPending ? (
+        <span
+          className="size-2 shrink-0 rounded-full bg-yellow-500"
+          role="img"
+          aria-label="Pending review"
+        />
+      ) : null}
+      <span className="min-w-0 flex-1 truncate">{name}</span>
+      <kbd
+        aria-label={`${modifier.accessibleName} ${index + 1}`}
+        className="text-foreground/60 shrink-0 rounded bg-[#E5E3DF]/80 px-1 py-0.25 text-[12px]"
       >
-        {isPending ? (
-          <span
-            className="size-2 shrink-0 rounded-full bg-yellow-500"
-            role="img"
-            aria-label="Pending review"
-          />
-        ) : null}
-        <span className="min-w-0 flex-1 truncate">{name}</span>
-        <kbd className="text-foreground/40 shrink-0 rounded bg-[#D9D9D9]/40 px-1.5 py-0.5 text-[10px]">
-          Alt {index + 1}
-        </kbd>
-      </Link>
-    </div>
+        {modifier.label} {index + 1}
+      </kbd>
+    </Link>
   );
 }
