@@ -29,6 +29,10 @@
       "iris": {
         "title": "Iris",
         "description": "Nuestra tecnología insignia para la agricultura sostenible"
+      },
+      "genetics": {
+        "title": "Genética",
+        "description": "Consulta el índice público de variedades del banco de germoplasma de Todd"
       }
     },
     "company": {

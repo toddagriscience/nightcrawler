@@ -29,6 +29,10 @@
       "iris": {
         "title": "Iris",
         "description": "Our flagship technology for sustainable agriculture"
+      },
+      "genetics": {
+        "title": "Genetics",
+        "description": "Browse the public index of varieties in Todd's germplasm repository"
       }
     },
     "company": {
