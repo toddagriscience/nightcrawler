@@ -20,7 +20,7 @@ when you bump them.
 
 ### Core
 
-- Next.js `16.3.8`, App Router, Turbopack
+- Next.js `16.4.6`, App Router, Turbopack
 - React `19.2`, TypeScript `5.9` (strict)
 - Tailwind CSS `4.2`
 - Drizzle ORM `0.45` over PostgreSQL, via `@nightcrawler/db`
@@ -54,7 +54,7 @@ when you bump them.
 ### Development
 
 - Vitest `4.1` + React Testing Library `16.3`
-- Storybook `10.3` with the a11y addon
+- Storybook `10.6` with the a11y addon
 
 ## Directory structure
 
