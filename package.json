@@ -96,7 +96,8 @@
     "nodemailer": "^10.0.9",
     "linkify-it": "^5.0.2",
     "adm-zip": "^0.6.1",
-    "smol-toml": "^1.8.0"
+    "smol-toml": "^1.8.0",
+    "cross-spawn": "^7.1.0"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
