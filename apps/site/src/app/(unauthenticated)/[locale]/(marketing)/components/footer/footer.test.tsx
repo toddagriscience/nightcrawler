@@ -1,15 +1,15 @@
 // Copyright © Todd Agriscience, Inc. All rights reserved.
 
 import {
-  screen,
-  within,
   fireEvent,
   renderWithNextIntl,
+  screen,
+  within,
 } from '@/test/test-utils';
-import Footer from './footer';
 import '@testing-library/jest-dom';
 import { usePathname } from 'next/navigation';
-import { afterEach, describe, it, expect, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import Footer from './footer';
 
 describe('Footer', () => {
   it('renders without crashing', () => {
@@ -39,7 +39,15 @@ describe('Footer', () => {
   it('renders footer link groups in the expected order', () => {
     renderWithNextIntl(<Footer />);
 
-    expect(screen.getByRole('heading', { name: 'Todd' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Research' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Products' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Company' })
+    ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: 'Terms & Policies' })
     ).toBeInTheDocument();
@@ -49,10 +57,14 @@ describe('Footer', () => {
         .getAllByRole('link')
         .filter((link) =>
           [
-            'Research',
+            'Research Overview',
+            'Research Index',
+            'Iris',
+            'Genetics',
             'About',
             'Careers',
             'News',
+            'Stories',
             'Terms of Use',
             'Privacy Policy',
             'Accessibility',
@@ -61,10 +73,14 @@ describe('Footer', () => {
         )
         .map((link) => link.textContent)
     ).toEqual([
-      'Research',
+      'Research Overview',
+      'Research Index',
+      'Iris',
+      'Genetics',
       'About',
       'Careers',
       'News',
+      'Stories',
       'Terms of Use',
       'Privacy Policy',
       'Accessibility',

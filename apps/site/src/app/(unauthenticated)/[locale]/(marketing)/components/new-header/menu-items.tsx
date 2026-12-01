@@ -28,14 +28,22 @@ export function useMenuItems({
         { title: t('research.researchOverview.title'), url: '/research' },
       ],
     },
-    { title: t('navigation.products'), url: '/index/introducing-iris' },
+    {
+      title: t('navigation.products'),
+      url: '/varieties',
+      items: [
+        { title: t('products.iris.title'), url: '/index/introducing-iris' },
+        { title: t('products.genetics.title'), url: '/varieties' },
+      ],
+    },
     {
       title: t('navigation.company'),
       url: '/about',
       items: [
         { title: t('company.about.title'), url: '/about' },
         { title: t('company.careers.title'), url: '/careers' },
-        { title: t('navigation.news'), url: '/news' },
+        { title: t('company.news.title'), url: '/news' },
+        { title: t('company.stories.title'), url: `/stories` },
       ],
     },
   ];

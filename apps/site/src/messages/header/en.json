@@ -29,6 +29,10 @@
       "iris": {
         "title": "Iris",
         "description": "Our flagship technology for sustainable agriculture"
+      },
+      "genetics": {
+        "title": "Genetics",
+        "description": "Browse the public index of varieties in Todd's germplasm repository"
       }
     },
     "company": {
@@ -38,15 +42,15 @@
       },
       "stories": {
         "title": "Stories",
-        "description": "Read about our work and the impact we're making"
+        "description": "Read about farms and the impact they're making"
       },
       "careers": {
         "title": "Careers",
         "description": "Explore our open roles and join our team"
       },
-      "press": {
-        "title": "Press",
-        "description": "Read our latest press releases and media coverage"
+      "news": {
+        "title": "News",
+        "description": "Read our latest news releases and media coverage"
       },
       "brand": {
         "title": "Brand",

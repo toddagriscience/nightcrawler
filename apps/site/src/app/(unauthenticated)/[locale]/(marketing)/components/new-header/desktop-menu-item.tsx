@@ -44,7 +44,7 @@ export default function DesktopMenuItem({ item }: DesktopMenuItemProps) {
             className="absolute inset-y-0 -left-[100vw] -right-[100vw] -z-10 bg-background"
           />
           {/* Link list anchored to this trigger's column. */}
-          <ul className="relative grid w-full grid-flow-col grid-rows-3 gap-x-10 gap-y-1 py-4 pl-4">
+          <ul className="relative grid w-full grid-flow-col grid-rows-3 gap-x-15 gap-y-1 py-4 pl-4">
             {item.items.map((subItem) => (
               <li key={subItem.title}>
                 <NavMenuLink
