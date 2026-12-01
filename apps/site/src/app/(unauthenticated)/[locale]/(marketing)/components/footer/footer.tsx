@@ -20,25 +20,49 @@ const Footer = () => {
   const t = useTranslations('footer');
   const tCookiePreferences = useTranslations('cookiePreferences');
 
-  const footerSections = [
+  const footerColumns = [
     {
-      title: t('sections.todd'),
-      links: [
-        { href: '/research', label: t('links.research') },
-        { href: '/index/introducing-iris', label: t('links.iris') },
-        { href: '/varieties', label: t('links.genetics') },
-        { href: '/about', label: t('links.about') },
-        { href: '/careers', label: t('links.careers') },
-        { href: '/news', label: t('links.news') },
+      groups: [
+        {
+          title: t('sections.research'),
+          links: [
+            { href: '/research', label: t('links.researchOverview') },
+            { href: '/research/index', label: t('links.researchIndex') },
+          ],
+        },
+        {
+          title: t('sections.products'),
+          links: [
+            { href: '/index/introducing-iris', label: t('links.iris') },
+            { href: '/varieties', label: t('links.genetics') },
+          ],
+        },
       ],
     },
     {
-      title: t('sections.termsAndPolicies'),
-      links: [
-        { href: '/terms', label: t('links.terms') },
-        { href: '/privacy', label: t('links.privacy') },
-        { href: '/accessibility', label: t('links.accessibility') },
-        { href: '/legal', label: t('links.legal') },
+      groups: [
+        {
+          title: t('sections.company'),
+          links: [
+            { href: '/about', label: t('links.about') },
+            { href: '/careers', label: t('links.careers') },
+            { href: '/news', label: t('links.news') },
+            { href: '/stories', label: t('links.stories') },
+          ],
+        },
+      ],
+    },
+    {
+      groups: [
+        {
+          title: t('sections.termsAndPolicies'),
+          links: [
+            { href: '/terms', label: t('links.terms') },
+            { href: '/privacy', label: t('links.privacy') },
+            { href: '/accessibility', label: t('links.accessibility') },
+            { href: '/legal', label: t('links.legal') },
+          ],
+        },
       ],
     },
   ];
@@ -73,23 +97,30 @@ const Footer = () => {
       <div className="flex flex-col md:flex-row">
         <div className="flex w-full flex-col justify-between md:mb-16 md:flex-row">
           <ToddHeader className="md:text-4xl lg:text-5xl" localeAware />
-          <div className="grid grid-cols-1 gap-y-8 max-md:mt-8 sm:grid-cols-2 sm:gap-x-16 md:ml-auto md:mr-20 md:gap-x-32">
-            {footerSections.map((section) => (
-              <div key={section.title} className="flex flex-col gap-4">
-                <h2 className="text-[15px] font-normal text-foreground/50">
-                  {section.title}
-                </h2>
-                {section.links.map((val) => (
-                  <Link
-                    key={val.href}
-                    href={val.href}
-                    locale={locale}
-                    className="text-[15px] font-normal"
-                  >
-                    <span className="link text-underline-left text-underline-left-black text-black">
-                      {val.label}
-                    </span>
-                  </Link>
+          <div className="grid grid-cols-1 gap-y-8 max-md:mt-8 md:ml-auto md:mr-20 md:grid-cols-3 md:gap-x-16">
+            {footerColumns.map((column, index) => (
+              <div
+                key={column.groups[0].title}
+                className={`flex flex-col gap-10${index === 0 ? ' lg:-ml-12' : ''}`}
+              >
+                {column.groups.map((group) => (
+                  <div key={group.title} className="flex flex-col gap-4">
+                    <h2 className="text-[15px] font-normal text-foreground/50">
+                      {group.title}
+                    </h2>
+                    {group.links.map((val) => (
+                      <Link
+                        key={val.href}
+                        href={val.href}
+                        locale={locale}
+                        className="text-[15px] font-normal"
+                      >
+                        <span className="link text-underline-left text-underline-left-black text-black">
+                          {val.label}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
                 ))}
               </div>
             ))}

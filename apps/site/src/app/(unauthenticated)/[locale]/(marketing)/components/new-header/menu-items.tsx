@@ -42,7 +42,8 @@ export function useMenuItems({
       items: [
         { title: t('company.about.title'), url: '/about' },
         { title: t('company.careers.title'), url: '/careers' },
-        { title: t('navigation.news'), url: '/news' },
+        { title: t('company.news.title'), url: '/news' },
+        { title: t('company.stories.title'), url: `/stories` },
       ],
     },
   ];
