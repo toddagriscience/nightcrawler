@@ -6,11 +6,15 @@
       "todd": "Todd",
       "connect": "Connect",
       "legal": "Legal",
+      "research": "Research",
+      "products": "Products",
+      "company": "Company",
       "termsAndPolicies": "Terms & Policies"
     },
     "links": {
       "about": "About",
-      "research": "Research",
+      "researchOverview": "Research Overview",
+      "researchIndex": "Research Index",
       "iris": "Iris",
       "genetics": "Genetics",
       "stories": "Stories",

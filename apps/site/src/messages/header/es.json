@@ -42,15 +42,15 @@
       },
       "stories": {
         "title": "Historias",
-        "description": "Lee sobre nuestro trabajo y el impacto que estamos generando"
+        "description": "Infórmese sobre las granjas y el impacto que están generando"
       },
       "careers": {
         "title": "Carreras",
         "description": "Explora nuestras ofertas y únete al equipo"
       },
-      "press": {
-        "title": "Prensa",
-        "description": "Lee nuestros últimos comunicados y la cobertura de medios"
+      "news": {
+        "title": "Noticias",
+        "description": "Lea nuestras noticias y la cobertura de medios"
       },
       "brand": {
         "title": "Marca",
