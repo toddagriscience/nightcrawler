@@ -57,8 +57,6 @@ function getStaticSitemap(): MetadataRoute.Sitemap {
     '/privacy',
     '/contact',
     '/accessibility',
-    '/investors',
-    '/investors/esg',
   ];
   const excludedPages = ['/login', '/admin', '/api', '/_next', '/cdn-cgi'];
 
