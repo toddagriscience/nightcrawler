@@ -95,18 +95,6 @@ export const defaultViewport: Viewport = {
 };
 
 /**
- * Get the title suffix based on the path
- * @param {string} path - The path of the page
- * @returns {string} - The title suffix
- */
-function getTitleSuffix(path: string): string {
-  if (path.includes('/investors')) {
-    return 'Todd Investors';
-  }
-  return siteConfig.name;
-}
-
-/**
  * Utility function to create page-specific metadata
  * @param {Object} props - The component props
  * @param {string} props.title - The title of the page
@@ -127,8 +115,7 @@ export function createMetadata({
   ogImage?: string;
 }): Metadata {
   const pageUrl = `${siteConfig.url}${path}`;
-  const titleSuffix = getTitleSuffix(path);
-  const fullTitle = title ? `${title} | ${titleSuffix}` : titleSuffix;
+  const fullTitle = title ? `${title} | ${siteConfig.name}` : siteConfig.name;
 
   return {
     title,

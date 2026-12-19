@@ -59,10 +59,10 @@ describe('localizePathname', () => {
   });
 
   it('round-trips through both locales', () => {
-    const original = '/investors/governance';
+    const original = '/about/team';
     const spanish = localizePathname(original, 'es');
 
-    expect(spanish).toBe('/es/investors/governance');
+    expect(spanish).toBe('/es/about/team');
     expect(localizePathname(spanish, 'en')).toBe(original);
   });
 });
