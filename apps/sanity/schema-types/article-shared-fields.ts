@@ -32,7 +32,8 @@ const excludeFromSitemapField = defineField({
     'Internal documents only: when enabled, no XML sitemap entry is generated. External (off-site) documents are always excluded.',
 })
 
-const titleField = defineField({
+/** Required visible title shared by articles, careers, and stories. */
+export const titleField = defineField({
   name: 'title',
   title: 'Title',
   type: 'string',
@@ -41,7 +42,8 @@ const titleField = defineField({
     'Visible title only. Nothing extra (such as “Your title | Todd Agriscience”) is required.',
 })
 
-const subtitleField = defineField({
+/** Optional deck line shown below the title on article and story detail pages. */
+export const subtitleField = defineField({
   name: 'subtitle',
   title: 'Subtitle',
   type: 'string',
@@ -68,7 +70,8 @@ const dateField = defineField({
   initialValue: () => new Date().toISOString(),
 })
 
-const authorField = defineField({
+/** Optional author credit shared by articles and stories. */
+export const authorField = defineField({
   name: 'author',
   title: 'Author',
   type: 'string',
