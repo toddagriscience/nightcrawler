@@ -1,0 +1,17 @@
+{
+  "stories": {
+    "metadata": {
+      "title": "Historias",
+      "description": "Conoce a los agricultores que trabajan con Todd Agriscience y escucha las historias de sus granjas en sus propias palabras."
+    },
+    "title": "Historias",
+    "introduction": "Buscamos trabajar con granjas que se alinean con nuestro distintivo conjunto de conocimientos y valores profesionales.",
+    "empty": "Aún no hay historias.",
+    "error": "No pudimos cargar las historias. Inténtalo de nuevo más tarde.",
+    "share": "Compartir",
+    "copied": "¡Copiado!",
+    "copyFailed": "No se pudo copiar el enlace.",
+    "author": "Autor",
+    "detailError": "No pudimos cargar esta historia. Inténtalo de nuevo más tarde."
+  }
+}

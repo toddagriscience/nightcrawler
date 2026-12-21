@@ -75,6 +75,12 @@ const config: StorybookConfig = {
       // and resolves it to a src path that does not exist.
       '@/storybook': path.resolve(rootDir, '.storybook'),
       '@public': path.resolve(rootDir, 'public'),
+      // Fixture Stories cards use fake Sanity refs; map those to local photos
+      // before the broader '@' alias swallows this path.
+      '@/lib/sanity/utils': path.resolve(
+        rootDir,
+        '.storybook/mocks/sanity-utils.ts'
+      ),
       '@': path.resolve(rootDir, 'src'),
       'next/font/local': path.resolve(
         rootDir,

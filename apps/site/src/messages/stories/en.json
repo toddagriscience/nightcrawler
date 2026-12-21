@@ -1,0 +1,17 @@
+{
+  "stories": {
+    "metadata": {
+      "title": "Stories",
+      "description": "Meet the farmers who work with Todd Agriscience and hear about their farms in their own words."
+    },
+    "title": "Stories",
+    "introduction": "We seek to work with farms that align with our distinctive knowledge toolkit and professional values.",
+    "empty": "No stories yet.",
+    "error": "We couldn’t load stories. Please try again later.",
+    "share": "Share",
+    "copied": "Copied!",
+    "copyFailed": "Could not copy link.",
+    "author": "Author",
+    "detailError": "We couldn’t load this story. Please try again later."
+  }
+}
