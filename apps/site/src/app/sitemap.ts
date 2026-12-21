@@ -8,6 +8,8 @@ import {
   getMainSitemapArticles,
 } from '@/lib/sanity/articles';
 import type { SanityArticle } from '@/lib/sanity/article-types';
+import { getSitemapStories, isStorySlug } from '@/lib/sanity/stories';
+import type { SanityStorySitemapEntry } from '@/lib/sanity/story-types';
 import { cacheLife } from 'next/cache';
 import type { MetadataRoute } from 'next';
 import { Languages } from 'next/dist/lib/metadata/types/alternative-urls-types';
@@ -34,7 +36,9 @@ export default async function sitemap({
   if (slice === 'careers') {
     return await getSanityCareersArticleCareersRouteSitemap();
   }
-  return getStaticSitemap().concat(await getSanityArticleMainIndexSitemap());
+  return getStaticSitemap()
+    .concat(await getSanityArticleMainIndexSitemap())
+    .concat(await getSanityStoryMainSitemap());
 }
 
 /**
@@ -53,6 +57,7 @@ function getStaticSitemap(): MetadataRoute.Sitemap {
     '/research',
     '/varieties',
     '/news',
+    '/stories',
     '/terms',
     '/privacy',
     '/contact',
@@ -165,6 +170,45 @@ function articleListToCareersPostingSitemapEntries(
   return sitemapEntries;
 }
 
+/**
+ * Converts published Story documents to `/stories/[slug]` sitemap rows per locale.
+ *
+ * @param stories - Sanity Stories eligible for indexing
+ * @returns Sitemap rows
+ */
+function storyListToSitemapEntries(
+  stories: SanityStorySitemapEntry[]
+): MetadataRoute.Sitemap {
+  const sitemapEntries: MetadataRoute.Sitemap = [];
+  for (const locale of routing.locales) {
+    for (const story of stories) {
+      const slug = story.slug?.current;
+
+      if (!isStorySlug(slug)) {
+        continue;
+      }
+
+      const lastModified =
+        story._updatedAt !== undefined ? story._updatedAt : new Date();
+      const url =
+        locale === routing.defaultLocale
+          ? `${baseUrl}/stories/${slug}`
+          : `${baseUrl}/${locale}/stories/${slug}`;
+
+      sitemapEntries.push({
+        url,
+        lastModified,
+        changeFrequency: 'weekly',
+        priority: 0.7,
+        alternates: {
+          languages: getSupportedLanguages(`/stories/${slug}`),
+        },
+      });
+    }
+  }
+  return sitemapEntries;
+}
+
 /** Non-career Sanity article URLs for the main sitemap slice. */
 async function getSanityArticleMainIndexSitemap(): Promise<MetadataRoute.Sitemap> {
   'use cache';
@@ -174,6 +218,19 @@ async function getSanityArticleMainIndexSitemap(): Promise<MetadataRoute.Sitemap
     return articleListToIndexSitemapEntries(articles);
   } catch (error) {
     logger.error('Error generating main Sanity article sitemap:', error);
+    return [];
+  }
+}
+
+/** Published farmer Story URLs for the main sitemap slice. */
+async function getSanityStoryMainSitemap(): Promise<MetadataRoute.Sitemap> {
+  'use cache';
+  cacheLife({ revalidate: 86400 });
+  try {
+    const stories = await getSitemapStories();
+    return storyListToSitemapEntries(stories);
+  } catch (error) {
+    logger.error('Error generating main Sanity story sitemap:', error);
     return [];
   }
 }

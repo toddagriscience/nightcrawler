@@ -38,6 +38,18 @@ describe('useMenuItems - Research dropdown', () => {
     ]);
   });
 
+  it('exposes the Company Stories link to /stories', () => {
+    const { result } = renderHook(() => useMenuItems({}));
+
+    const company = result.current.menuItems.find(
+      (item) => item.title === 'Company'
+    );
+
+    expect(company?.items).toEqual(
+      expect.arrayContaining([{ title: 'Stories', url: '/stories' }])
+    );
+  });
+
   it('respects caller-provided menu overrides', () => {
     const menu = [{ title: 'Custom', url: '/custom' }];
     const { result } = renderHook(() => useMenuItems({ menu }));
