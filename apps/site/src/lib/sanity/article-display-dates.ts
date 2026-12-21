@@ -36,6 +36,30 @@ export function resolveArticleDisplayDateLocale(locale?: string): string {
   );
 }
 
+/** Formats the calendar day written in an ISO publication date, independent of reader timezone. */
+export function formatContentCardDate(
+  dateValue?: string,
+  locale?: string,
+  month: 'short' | 'long' = 'short'
+): string {
+  if (
+    !dateValue ||
+    !/^\d{4}-\d{2}-\d{2}(?:T|$)/.test(dateValue) ||
+    Number.isNaN(Date.parse(dateValue))
+  )
+    return '';
+  const day = dateValue.slice(0, 10);
+  const date = new Date(day);
+  if (date.toISOString().slice(0, 10) !== day) return '';
+  const language = resolveArticleDisplayDateLocale(locale);
+  return date.toLocaleDateString(language === 'en-GB' ? 'en-US' : language, {
+    timeZone: 'UTC',
+    month,
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
 /**
  * Formats a Sanity article ISO date for list rows and cards (long month, presented in the reader's
  * locale).
