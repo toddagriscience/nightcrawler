@@ -38,6 +38,15 @@
     "prettier": "^3.5",
     "typescript": "^5.8"
   },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "bun run eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,css,scss,md,yml,yaml,html}": [
+      "prettier --write"
+    ]
+  },
   "prettier": {
     "semi": false,
     "printWidth": 100,

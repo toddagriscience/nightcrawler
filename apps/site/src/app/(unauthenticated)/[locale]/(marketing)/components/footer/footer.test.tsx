@@ -86,6 +86,10 @@ describe('Footer', () => {
       'Accessibility',
       'Legal',
     ]);
+    expect(screen.getByRole('link', { name: 'Stories' })).toHaveAttribute(
+      'href',
+      '/stories'
+    );
   });
 
   it('has social media links with accessible names via aria-label', () => {

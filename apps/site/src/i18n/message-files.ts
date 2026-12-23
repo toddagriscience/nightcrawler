@@ -13,6 +13,7 @@ export const messageFiles = [
   'about',
   'research',
   'article-index',
+  'stories',
   'accessibility',
   'privacy',
   'terms',
