@@ -2,7 +2,6 @@
 
 import career from './career'
 import form from './form'
-import governanceProfiles from './governance-profiles'
 import news from './news'
 
-export const schemaTypes = [news, career, governanceProfiles, form]
+export const schemaTypes = [news, career, form]
