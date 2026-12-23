@@ -34,7 +34,7 @@ when you bump them.
 
 ### Content, data, and services
 
-- `next-sanity` `12.2` — CMS content (articles, careers, forms, governance)
+- `next-sanity` `12.2` — CMS content (articles, careers, forms)
 - `@supabase/supabase-js` `2.102` — auth
 - `stripe` `20.4` — billing
 - `posthog-js` `1.365` — analytics
