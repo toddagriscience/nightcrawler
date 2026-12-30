@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=18.0.0",
+    "node": "24.x",
     "bun": ">=1.0.0"
   },
   "overrides": {
