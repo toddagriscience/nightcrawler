@@ -175,7 +175,7 @@ A few notes:
 
 ### Prerequisites
 
-- **Node.js**: 18.0.0 or higher
+- **Node.js**: 26.15.1 or higher
 - **Bun**: Latest stable version
 - **Git**: Latest stable version
 
