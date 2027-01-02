@@ -9,6 +9,7 @@
     "preview": "sanity preview",
     "build": "sanity build --yes",
     "type-check": "tsc --noEmit",
+    "lint": "eslint .",
     "deploy": "sanity deploy",
     "deploy-graphql": "sanity graphql deploy"
   },
@@ -32,20 +33,11 @@
     "styled-components": "^6.1.18"
   },
   "devDependencies": {
-    "@sanity/eslint-config-studio": "^6.0.0",
+    "@sanity/eslint-config-studio": "^7.0.0",
     "@types/react": "^19.1",
-    "eslint": "^9.39.0",
+    "eslint": "^10.8.1",
     "prettier": "^3.5",
     "typescript": "^5.8"
-  },
-  "lint-staged": {
-    "*.{js,jsx,ts,tsx}": [
-      "bun run eslint --fix",
-      "prettier --write"
-    ],
-    "*.{json,css,scss,md,yml,yaml,html}": [
-      "prettier --write"
-    ]
   },
   "prettier": {
     "semi": false,

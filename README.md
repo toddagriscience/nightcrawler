@@ -12,7 +12,7 @@ Additionally, you can refer to [Colossus](https://github.com/toddagriscience/col
 
 ### Prerequisites
 
-- **Node.js**: 20.20.1 (see `.nvmrc`)
+- **Node.js**: 24 (see `.nvmrc`)
 - **Bun**: Latest stable version
 
 ### Setup
